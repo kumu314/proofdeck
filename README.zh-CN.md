@@ -28,6 +28,26 @@
   <p><sub><b>7 秒看懂门禁：</b>agent 在验收要求 count≥3 的任务上只交付了 1 项就声称 <i>done</i>——真实验证引擎当场拒绝，任务退回 open 重新派发，验证事件落进哈希链。内容来自真实运行渲染，无任何虚构。</sub></p>
 </div>
 
+## 本地试跑验收门禁
+
+用 Node ≥ 22.5，从源码运行：
+
+```bash
+git clone https://github.com/kumu314/proofdeck.git
+cd proofdeck
+node bin/proofdeck.js demo
+```
+
+演示不需要安装 npm 依赖、配置 API Key、安装 Agent CLI 或启动守护进程。临时看板会自动清理，不改动当前项目。
+
+```text
+FAIL: got 1 < 3; task is open.
+PASS: 3 ≥ 3; task is done.
+Recorded V1 decisions: fail -> pass. Anchored hash chain: OK.
+```
+
+第一次只交 1 条，任务被退回；补到 3 条才结案。Agent 的产物是样例，V1 检查、任务状态和写入看板的裁决都是真的。演示不运行模型评审，也不走人工复核。
+
 ## 为什么
 
 只跑一个编码 agent（Claude Code、Codex CLI、Gemini CLI……）时，你会 review 它的每一步，review 是有效的。但你一旦**并行跑好几个**，review 就成了瓶颈，两种失败模式叠加：
@@ -81,6 +101,14 @@ node bin/proofdeck.js init && node bin/proofdeck.js daemon
 
 **任务书。** 任务的题面放在 `briefs/` 下的文件里，带一小段 ```bridge 围栏块承载派发元数据（`auto`、`risk`……），卡面只放文件指针。门禁在派发前会读任务书做风险评估——完整格式与坑位见 [docs/task-book.md](./docs/task-book.md)。
 
+### 「完成」代表什么？
+
+| 情况 | ProofDeck 的处理 |
+|---|---|
+| 机器检查（V1）不通过 | 不结案。有重试次数就退回重试，用尽后标为 `blocked`；如果是验收规则写错，直接阻塞，等任务作者修正规则。 |
+| 可选的模型评审（V1.5）不可用 | 跳过该评审，按其余检查和流程处理。「完成」不代表模型评审运行过。 |
+| 模型评审存疑，或任务要求复核 | 先进入复核队列，不自动结案。`cross` 和 `human` 按配置找复核人；模型评审存疑转人工复核。 |
+
 ## 架构
 
 ```
@@ -131,7 +159,7 @@ node bin/proofdeck.js init && node bin/proofdeck.js daemon
 
 ## 测试
 
-13 套端到端套件打在真实黑板上——验证、防刷分、judge、调度、韧性（看门狗/guard）、回放、SLA/摘要、租约、schema 演进：
+14 套端到端套件打在真实黑板上——验证、防刷分、judge、调度、韧性（看门狗/guard）、回放、SLA/摘要、租约、schema 演进：
 
 ```bash
 npm test                                                 # 原生后端

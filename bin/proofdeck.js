@@ -31,6 +31,7 @@ Usage:
   proofdeck init [dir]             Scaffold a project dir (default: current)
   proofdeck daemon                 Run the daemon for the current project dir
   proofdeck status                 Show board head / task / verify counts
+  proofdeck demo                   Try the V1 gate with a local sample
   proofdeck assign <key> <agent>   Queue a task card to an agent face
   proofdeck --version              Print version
 
@@ -188,4 +189,18 @@ else if (cmd === "--version" || cmd === "-v") {
 else if (cmd === "assign") process.exit(await cmdAssign(rest));
 else if (cmd === "daemon") process.exit(await cmdDaemon());
 else if (cmd === "status") process.exit(await cmdStatus());
+else if (cmd === "demo") {
+  if (rest.length) {
+    warn("Usage: proofdeck demo");
+    process.exitCode = 1;
+  } else {
+    try {
+      const { runDemo } = await import("../lib/demo.js");
+      await runDemo();
+    } catch (err) {
+      console.error(`ProofDeck demo failed: ${err.message}`);
+      process.exitCode = 1;
+    }
+  }
+}
 else { warn(`unknown command: ${cmd}`); usage(); process.exit(1); }

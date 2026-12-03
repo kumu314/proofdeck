@@ -9,7 +9,7 @@ same standard.
 ```bash
 git clone https://github.com/kumu314/proofdeck && cd proofdeck
 npm install                # native cell — zero native module deps
-npm test                   # 13 e2e suites against real boards (native backend)
+npm test                   # e2e suites against real boards (native backend)
 ```
 
 Optional legacy backend:
