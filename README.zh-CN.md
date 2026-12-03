@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" width="150" alt="ProofDeck logo">
+  <img src="docs/assets/proofdeck-junction.svg" width="108" alt="ProofDeck logo">
 
   <h1>ProofDeck</h1>
 
@@ -24,8 +24,7 @@
 </div>
 
 <div align="center">
-  <img src="docs/assets/demo.gif" width="720" alt="假完成被真实验证引擎当场拒绝">
-  <p><sub><b>7 秒看懂门禁：</b>agent 在验收要求 count≥3 的任务上只交付了 1 项就声称 <i>done</i>——真实验证引擎当场拒绝，任务退回 open 重新派发，验证事件落进哈希链。内容来自真实运行渲染，无任何虚构。</sub></p>
+  <img src="docs/assets/proofdeck-junction-share.jpg" width="960" alt="ProofDeck：自报完成，不等于验收通过。">
 </div>
 
 ## 本地试跑验收门禁
@@ -47,6 +46,11 @@ Recorded V1 decisions: fail -> pass. Anchored hash chain: OK.
 ```
 
 第一次只交 1 条，任务被退回；补到 3 条才结案。Agent 的产物是样例，V1 检查、任务状态和写入看板的裁决都是真的。演示不运行模型评审，也不走人工复核。
+
+<div align="center">
+  <img src="docs/assets/demo.gif" width="720" alt="假完成被真实验证引擎当场拒绝">
+  <p><sub><b>7 秒看懂门禁：</b>agent 在验收要求 count≥3 的任务上只交付了 1 项就声称 <i>done</i>——真实验证引擎当场拒绝，任务退回 open 重新派发，验证事件落进哈希链。内容来自真实运行渲染，无任何虚构。</sub></p>
+</div>
 
 ## 为什么
 

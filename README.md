@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" width="150" alt="ProofDeck logo">
+  <img src="docs/assets/proofdeck-junction.svg" width="108" alt="ProofDeck logo">
 
   <h1>ProofDeck</h1>
 
@@ -24,8 +24,7 @@
 </div>
 
 <div align="center">
-  <img src="docs/assets/demo.gif" width="720" alt="A fake done gets rejected by the real verify engine">
-  <p><sub><b>The gate in 7 seconds:</b> an agent claims <i>done</i> on 1 item where acceptance said ≥3 — the real verify engine rejects it, the task returns to open, a verify event lands in the hash chain. Rendered from an actual run; nothing fabricated.</sub></p>
+  <img src="docs/assets/proofdeck-junction-share.jpg" width="960" alt="ProofDeck. A claim is not a verdict.">
 </div>
 
 ## Try the gate locally
@@ -49,6 +48,11 @@ Recorded V1 decisions: fail -> pass. Anchored hash chain: OK.
 
 The agent's output is simulated; the V1 checks, task transitions, and recorded
 decisions are real. The demo does not run a judge or a reviewer.
+
+<div align="center">
+  <img src="docs/assets/demo.gif" width="720" alt="A fake done gets rejected by the real verify engine">
+  <p><sub><b>The gate in 7 seconds:</b> an agent claims <i>done</i> on 1 item where acceptance said ≥3 — the real verify engine rejects it, the task returns to open, a verify event lands in the hash chain. Rendered from an actual run; nothing fabricated.</sub></p>
+</div>
 
 ## Why
 
