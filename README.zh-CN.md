@@ -10,7 +10,7 @@
     <a href="https://github.com/kumu314/proofdeck/actions/workflows/ci.yml"><img src="https://github.com/kumu314/proofdeck/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
     <a href="https://www.npmjs.com/package/proofdeck"><img src="https://img.shields.io/npm/v/proofdeck.svg" alt="npm"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license"></a>
-    <img src="https://img.shields.io/badge/node-%E2%89%A522.5-green.svg" alt="node ≥22.5">
+    <img src="https://img.shields.io/badge/node-%E2%89%A522.13-green.svg" alt="内置 SQLite 需要 Node ≥22.13">
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg" alt="platform">
   </p>
 
@@ -30,7 +30,7 @@
 
 ## 本地试跑验收门禁
 
-用 Node ≥ 22.5，从源码运行：
+用 **Node ≥ 22.13**（推荐 Node 24），从源码运行：
 
 ```bash
 git clone https://github.com/kumu314/proofdeck.git
@@ -80,7 +80,7 @@ ProofDeck 的答案是：**把验收标准做成每张任务的一等公民**，
 
 ## 快速开始
 
-环境要求：**Node ≥ 22.5**（原生 `node:sqlite`；旧运行时用 `better-sqlite3` 回退），Windows 或 Linux。
+推荐在 Windows 或 Linux 上使用 **Node 24**。不加额外参数使用内置 `node:sqlite` 需要 Node ≥ 22.13。更旧的运行时需要安装兼容的 `better-sqlite3`，不适用于上面的免安装演示。
 
 ```bash
 npx proofdeck init        # 脚手架：daemon.config.json + .proofdeck/ + control.token

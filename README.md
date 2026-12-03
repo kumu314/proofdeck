@@ -10,7 +10,7 @@
     <a href="https://github.com/kumu314/proofdeck/actions/workflows/ci.yml"><img src="https://github.com/kumu314/proofdeck/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
     <a href="https://www.npmjs.com/package/proofdeck"><img src="https://img.shields.io/npm/v/proofdeck.svg" alt="npm"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license"></a>
-    <img src="https://img.shields.io/badge/node-%E2%89%A522.5-green.svg" alt="node ≥22.5">
+    <img src="https://img.shields.io/badge/node-%E2%89%A522.13-green.svg" alt="Node ≥22.13 for built-in SQLite">
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg" alt="platform">
   </p>
 
@@ -30,7 +30,7 @@
 
 ## Try the gate locally
 
-From a source checkout with Node ≥ 22.5:
+From a source checkout with **Node ≥ 22.13** (Node 24 recommended):
 
 ```bash
 git clone https://github.com/kumu314/proofdeck.git
@@ -82,7 +82,7 @@ ProofDeck's answer is to make **acceptance criteria a first-class column on ever
 
 ## Quick start
 
-Requirements: **Node ≥ 22.5** (native `node:sqlite`; `better-sqlite3` fallback for older runtimes), Windows or Linux.
+Recommended setup: **Node 24** on Windows or Linux. The built-in `node:sqlite` path without extra flags needs Node ≥ 22.13. Older runtimes need a compatible `better-sqlite3` installation and are not covered by the no-install demo above.
 
 ```bash
 npx proofdeck init        # scaffold: daemon.config.json + .proofdeck/ + control.token
