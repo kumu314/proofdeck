@@ -18,7 +18,7 @@
     <a href="#quick-start">Quick start</a> ·
     <a href="#why">Why</a> ·
     <a href="#architecture">Architecture</a> ·
-    <a href="#the-five-check-families">Checks</a> ·
+    <a href="#the-six-check-families">Checks</a> ·
     <a href="./README.zh-CN.md">中文文档</a>
   </p>
 </div>
@@ -64,7 +64,7 @@ ProofDeck's answer is to make **acceptance criteria a first-class column on ever
 ## The gate — how `done` gets proven
 
 1. **Declare.** Every task carries machine-checkable acceptance criteria.
-2. **Verify.** On completion a fail-closed engine runs them — five check families, unknown check types are FAIL, never skip.
+2. **Verify.** On completion a fail-closed engine runs them — six check families, unknown check types are FAIL, never skip.
 3. **Judge.** When machine checks aren't enough, an LLM judge reviews the trajectory against the criteria.
 4. **Record.** The verdict lands in an **append-only sha256 hash chain** — who claimed, who verified, when, with evidence.
 5. **React.** Failed tasks retry with backoff, park for human review, or route to another agent by capability. Never silently done.
@@ -139,7 +139,7 @@ Define a task with acceptance criteria, dispatch your agent, and watch the gate.
 | Platform | `lib/platform.js` | Dual-OS process primitives (killTree / getProcessInfo) |
 | Adapters | `lib/adapters/` | One small module per agent face; `codex.js` is the reference implementation |
 
-## The five check families
+## The six check families
 
 | Check | Asserts | Example |
 |---|---|---|
@@ -148,6 +148,23 @@ Define a task with acceptance criteria, dispatch your agent, and watch the gate.
 | `countOccurrences` | Literal substring count ≥ `minCount` | changelog mentions the fix |
 | `countMatches` | JSON-path match count ≥ `min` | every item has a status field |
 | `referencesExist` | Files referenced in JSON exist | every asset in the manifest is on disk |
+| `jsonRecordsMatch` | Match two JSON arrays by unique key and compare named fields | Check that the summary represents the same CI jobs as the pinned source |
+
+For reports derived from fixed input, record the **input file's SHA-256 when
+creating the task**, before dispatch. The check below is order-independent and
+rejects duplicate, missing, or extra keys and changed values in the listed
+fields. It does not check fields you omit or recompute derived values. Both paths
+are relative to the acceptance directory; empty arrays and files over 8 MiB fail.
+
+```json
+{
+  "type": "jsonRecordsMatch",
+  "path": "ci-summary.json", "jsonPath": "$.jobs",
+  "withPath": "ci-input.json", "withJsonPath": "$.jobs",
+  "withSha256": "<replace with the 64-digit hex SHA-256 of ci-input.json>",
+  "key": "name", "fields": ["conclusion", "html_url"]
+}
+```
 
 Unknown check types are **FAIL** — a typo in acceptance criteria never silently passes.
 
@@ -162,7 +179,7 @@ Unknown check types are **FAIL** — a typo in acceptance criteria never silentl
 
 ## Testing
 
-14 e2e suites run against real boards — verification, anti-fraud, judge, scheduling, resilience (watchdog/guard), replay, SLA/digest, lease, schema evolution:
+End-to-end suites run against real boards — verification, anti-fraud, judge, scheduling, resilience (watchdog/guard), replay, SLA/digest, lease, schema evolution:
 
 ```bash
 npm test                                                 # native backend

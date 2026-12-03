@@ -18,7 +18,7 @@
     <a href="#快速开始">快速开始</a> ·
     <a href="#为什么">为什么</a> ·
     <a href="#架构">架构</a> ·
-    <a href="#五类检查族">检查族</a> ·
+    <a href="#六类检查族">检查族</a> ·
     <a href="./README.md">English</a>
   </p>
 </div>
@@ -62,7 +62,7 @@ ProofDeck 的答案是：**把验收标准做成每张任务的一等公民**，
 ## 门禁——"done" 如何被证明
 
 1. **声明。** 每张任务携带机器可校验的验收标准。
-2. **验证。** 完成时 fail-closed 引擎执行验收——五类检查，未知类型一律 FAIL，绝不跳过。
+2. **验证。** 完成时 fail-closed 引擎执行验收——六类检查，未知类型一律 FAIL，绝不跳过。
 3. **复核。** 机器检查不够时，LLM judge 依据验收标准复核轨迹。
 4. **记账。** 判定连同"谁认领、谁验证、何时"写进**追加式 sha256 哈希链**。
 5. **响应。** 失败任务按退避重试、转人工复核、或按能力路由给其他 agent——绝不静默标记完成。
@@ -136,7 +136,7 @@ node bin/proofdeck.js init && node bin/proofdeck.js daemon
 | 平台 | `lib/platform.js` | 双 OS 进程原语（killTree / getProcessInfo） |
 | 适配器 | `lib/adapters/` | 每个 agent 面一个小模块；`codex.js` 是参考实现 |
 
-## 五类检查族
+## 六类检查族
 
 | 检查 | 断言 | 示例 |
 |---|---|---|
@@ -145,6 +145,21 @@ node bin/proofdeck.js init && node bin/proofdeck.js daemon
 | `countOccurrences` | 字面量子串出现次数 ≥ `minCount` | changelog 里提到了本次修复 |
 | `countMatches` | JSON 路径匹配数 ≥ `min` | 每个条目都有 status 字段 |
 | `referencesExist` | JSON 里引用的文件都存在 | manifest 里每个资产都在盘上 |
+| `jsonRecordsMatch` | 按唯一键逐条比对两份 JSON 数组的指定字段 | 核对汇总是否确实覆盖固定源数据中的每个 CI 任务 |
+
+使用固定输入时，在**建卡、派发之前**记录输入文件的 SHA-256。
+该检查不要求顺序一致，但会拒绝重复、缺失、多余的键或指定字段的改动。
+未列出的字段不验，也不会重算衍生值。文件路径相对验收目录，空数组和超过 8 MiB 的文件不通过。
+
+```json
+{
+  "type": "jsonRecordsMatch",
+  "path": "ci-summary.json", "jsonPath": "$.jobs",
+  "withPath": "ci-input.json", "withJsonPath": "$.jobs",
+  "withSha256": "<替换为 ci-input.json 的 64 位十六进制 SHA-256>",
+  "key": "name", "fields": ["conclusion", "html_url"]
+}
+```
 
 未知检查类型一律 **FAIL**——验收标准里的拼写错误永远不会静默放行。
 
@@ -159,7 +174,7 @@ node bin/proofdeck.js init && node bin/proofdeck.js daemon
 
 ## 测试
 
-14 套端到端套件打在真实黑板上——验证、防刷分、judge、调度、韧性（看门狗/guard）、回放、SLA/摘要、租约、schema 演进：
+端到端套件打在真实黑板上——验证、防刷分、judge、调度、韧性（看门狗/guard）、回放、SLA/摘要、租约、schema 演进：
 
 ```bash
 npm test                                                 # 原生后端
