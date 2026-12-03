@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">ProofDeck Evidence Junction: claims approach a gate and leave as a record</title>
+  <rect x="24" y="24" width="464" height="464" rx="88" fill="#151728"/>
+  <path d="M96 166h58l75 90M96 256h133M96 348h58l37-39" fill="none" stroke="#BCAFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="166" r="12" fill="#BCAFFF"/>
+  <circle cx="94" cy="256" r="12" fill="#BCAFFF"/>
+  <circle cx="94" cy="348" r="12" fill="#BCAFFF"/>
+  <path d="m181 300 18 18m0-18-18 18" stroke="#BCAFFF" stroke-width="10" stroke-linecap="round"/>
+  <path d="M235 119h19v95h-19zm41 0h19v95h-19zm-41 179h19v95h-19zm41 0h19v95h-19z" fill="#F3F1FC"/>
+  <path d="M228 256h190" fill="none" stroke="#D6F771" stroke-width="15" stroke-linecap="round"/>
+  <path d="M319 241h30v30h-30zm40 0h30v30h-30zm40 0h30v30h-30z" fill="#D6F771"/>
+</svg>

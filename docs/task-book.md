@@ -29,23 +29,33 @@ The fence fields:
 | `impact` | metadata; `high`/`critical` hits `gating.blockImpact` |
 | `agent` | optional — pin the task to a specific face (otherwise first enabled face / autoAssign) |
 | `priority` | optional — `P0`…`P3` lane priority |
-| `acceptance` | optional — inline acceptance override (otherwise the card's `acceptance` column is used) |
-| `sandbox` | optional — override the face sandbox for this task (`danger` requires approval) |
+
+Configure the default sandbox on the agent in `daemon.config.json`. A legacy YAML front-matter sandbox setting can affect invocation; requests for danger mode still require review.
+
+Set machine checks on the **task card’s `acceptance` field**, not only in the external task book. See [verification](verification.md).
 
 ## Lifecycle
 
 1. `proofdeck init` scaffolds `briefs/` with a starter task book.
-2. Write the book, then put the pointer on a card:
-   `description: "任务书：D:/path/to/briefs/my-task.md"`
-3. Dispatch it: `proofdeck assign my-task codex` — or just leave it open;
+2. Write the book under the project’s `briefs/` directory, then put the
+   pointer on its own line on the card:
+   `description: "任务书：briefs/my-task.md"` (or `Task book: briefs/my-task.md`).
+   Paths are relative to the directory you started the daemon from. Use an
+   explicit absolute path inside that directory’s `briefs/` if you prefer.
+   Windows drive-letter paths from existing task cards still work.
+3. Start `proofdeck daemon`, then dispatch it with
+   `proofdeck assign my-task codex` — or just leave it open;
    `autoAssign` (default on) queues auto-flagged books automatically.
 4. The gate runs: risk words → auto/ask/soft; the face executes; the verify
    engine checks acceptance; the verdict lands in the hash chain.
 
 ## Gotchas (dogfood-tested)
 
-- **No fence → parked.** A book without a ```bridge fence is parked with
-  "未找到可读的任务书文件" — the gate refuses to guess your intent.
+- **Unreadable or missing book → parked** for operator review. On Linux and
+  macOS, a pointer outside the project's `briefs/` (including a symlink
+  pointing outside) is not read. The fence is needed for the automatic queue
+  opt-in; explicit dispatch still goes through gating and does not override
+  risk or approval checks.
 - **Relative `workdir` dies twice.** Face workdirs are resolved against the
   daemon BASE at load; the agent's own `-C` resolves again inside the workdir —
   use absolute paths (init normalizes them for you).

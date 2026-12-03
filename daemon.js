@@ -307,7 +307,12 @@ async function tick(why) {
           const key = t.key;
           if (!key || store.s.runs[key] || store.s.finished[key] || store.s.pending[key]) continue;
           if (Object.values(store.s.lanes ?? {}).some((l) => l.includes(key))) continue;
-          const fence = parseBridgeBlock(t.description ?? "");
+          // Scan only the project's approved briefs directory. Legacy Windows
+          // pointers still work after an explicit assignment.
+          const book = gating.readDispatch(findDispatchFiles([t.title, t.description], {
+            baseDir: BASE, allowLegacyWindows: false,
+          }));
+          const fence = parseBridgeBlock(book?.text) ?? parseBridgeBlock(t.description ?? "");
           if (!fence || !/^(yes|true|1)$/i.test(String(fence.auto ?? ""))) continue;
           const agent = (enabledAgents.includes(fence.agent) && fence.agent) || enabledAgents[0];
           if (!agent) continue;
@@ -463,7 +468,7 @@ async function handle(key, agent) {
   if (["done", "closed", "cancelled"].includes(task.status)) return log(`skip ${key}: status=${task.status}`);
   if (task.claimedBy && task.claimedBy !== ID) return log(`skip ${key}: claimed by ${task.claimedBy}`);
 
-  const paths = findDispatchFiles([task.title, task.description]);
+  const paths = findDispatchFiles([task.title, task.description], { baseDir: BASE });
   const dispatch = gating.readDispatch(paths);
 
   // 面特定硬门限（2026-09-25 定）：trae 的 bash 是单条常驻 cmd.exe，输出只能按一个 OEM 码页回读，
