@@ -11,7 +11,7 @@
 // (../board), so no extra downloads are needed after `npm i proofdeck`.
 import { existsSync, mkdirSync, copyFileSync, writeFileSync, readFileSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import net from "node:net";
@@ -123,10 +123,13 @@ async function cmdAssign(args) {
   const cfg = JSON.parse(readFileSync(cfgPath, "utf8"));
   const boardDir = resolve(process.cwd(), cfg.board.dir ?? ".proofdeck");
   const pkg = cfg.board.package ?? BOARD_PKG;
-  const { Board } = await import(new URL("file://" + join(resolve(pkg), "dist", "board.js").replace(/\\/g, "/")).href);
-  const b = Board.open({ boardDir, agent: cfg.board.identity ?? "bridge" });
+  const { Board } = await import(pathToFileURL(join(resolve(pkg), "dist", "board.js")).href);
+  // The daemon ignores its own assign events to avoid feedback loops.
+  const identity = cfg.board.identity ?? "bridge";
+  const actor = identity === "proofdeck-cli" ? "proofdeck-cli-caller" : "proofdeck-cli";
+  const b = Board.open({ boardDir, agent: actor });
   try {
-    b.assign(cfg.board.identity ?? "bridge", key, agent);
+    b.assign(actor, key, agent);
     ok(`queued ${key} → ${agent}`);
   } finally { try { b.close(); } catch { } }
   return 0;
@@ -156,7 +159,7 @@ async function cmdStatus() {
   const cfg = JSON.parse(readFileSync(cfgPath, "utf8"));
   const boardDir = resolve(process.cwd(), cfg.board.dir ?? ".proofdeck");
   const pkg = cfg.board.package ?? BOARD_PKG;
-  const { Board } = await import(new URL("file://" + join(resolve(pkg), "dist", "board.js").replace(/\\/g, "/")).href);
+  const { Board } = await import(pathToFileURL(join(resolve(pkg), "dist", "board.js")).href);
   const b = Board.open({ boardDir, agent: cfg.board.identity ?? "bridge" });
   try {
     const head = b.head();
