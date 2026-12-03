@@ -28,6 +28,28 @@
   <p><sub><b>The gate in 7 seconds:</b> an agent claims <i>done</i> on 1 item where acceptance said ≥3 — the real verify engine rejects it, the task returns to open, a verify event lands in the hash chain. Rendered from an actual run; nothing fabricated.</sub></p>
 </div>
 
+## Try the gate locally
+
+From a source checkout with Node ≥ 22.5:
+
+```bash
+git clone https://github.com/kumu314/proofdeck.git
+cd proofdeck
+node bin/proofdeck.js demo
+```
+
+No npm install, API key, agent CLI, or daemon is needed for this demo. It
+creates and cleans up a temporary board without touching your current project.
+
+```text
+FAIL: got 1 < 3; task is open.
+PASS: 3 ≥ 3; task is done.
+Recorded V1 decisions: fail -> pass. Anchored hash chain: OK.
+```
+
+The agent's output is simulated; the V1 checks, task transitions, and recorded
+decisions are real. The demo does not run a judge or a reviewer.
+
 ## Why
 
 One coding agent (Claude Code, Codex CLI, Gemini CLI, …) → you review everything it does, and review works. **Several agents in parallel → review becomes the bottleneck**, and two failure modes compound:
@@ -81,6 +103,14 @@ Define a task with acceptance criteria, dispatch your agent, and watch the gate.
 
 **Task books.** A task's instruction text lives in a file under `briefs/` with a small ```bridge fence carrying dispatch metadata (`auto`, `risk`, …); the card references it by path. The gate reads the book before dispatch — full format and gotchas in [docs/task-book.md](./docs/task-book.md).
 
+### What does “done” mean?
+
+| If this happens | What ProofDeck does |
+|---|---|
+| A machine check fails (V1) | Does not close the task. It retries rejected work while attempts remain, then marks it `blocked`. An invalid check spec is blocked immediately for the author to fix. |
+| The optional model judge (V1.5) is unavailable | Skips that judge and follows the remaining checks and routing. “Done” is not evidence that the judge ran. |
+| The judge raises a concern, or the task requires review | Routes the task to a review queue instead of closing it. Explicit `cross` and `human` modes use their configured reviewer; a judge concern goes to human review. |
+
 ## Architecture
 
 ```
@@ -132,7 +162,7 @@ Unknown check types are **FAIL** — a typo in acceptance criteria never silentl
 
 ## Testing
 
-13 e2e suites run against real boards — verification, anti-fraud, judge, scheduling, resilience (watchdog/guard), replay, SLA/digest, lease, schema evolution:
+14 e2e suites run against real boards — verification, anti-fraud, judge, scheduling, resilience (watchdog/guard), replay, SLA/digest, lease, schema evolution:
 
 ```bash
 npm test                                                 # native backend
