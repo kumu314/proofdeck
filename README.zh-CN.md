@@ -59,6 +59,8 @@ Recorded V1 decisions: fail -> pass. Anchored hash chain: OK.
 
 **适合的场景：** 多个 Agent 并行交付报告、清单、结构化数据等有明确合格标准的产物。主观质量仍应人工复核。ProofDeck 可以和 CI 一起用，不替代项目测试，也不替你决定是否接受高风险改动。
 
+**仪式感与爆炸半径成正比。** 低风险任务零仪式直发；高影响工作等人工明确点头。风险分级落在闸口配置里，不靠谁记着。
+
 ## 接入一个 Agent
 
 从[第一条有验收条件的任务](docs/first-task.md)开始。指南写了如何建卡、放任务书、配置 CLI 和查看裁决。正式接入需要安装依赖，并且 Agent CLI 自己能登录；模型可能会访问其服务商，和免配置的本地演示不同。
@@ -69,6 +71,10 @@ Recorded V1 decisions: fail -> pass. Anchored hash chain: OK.
 | 任务书、派发字段、任务不启动 | [任务书格式](docs/task-book.md) |
 | 调度、SQLite、MCP 和适配器怎么配合 | [架构说明](docs/architecture.md) |
 | 参考部署和独立的能力评测 | [示例部署](examples/fleet/) · [Agent-Evals](https://github.com/kumu314/Agent-Evals) |
+| Agent 自带的纪律技能 | [Fleet-Discipline](https://github.com/kumu314/Fleet-Discipline) |
+| 真实事故叙事的发布闸 | [deid-publish-kit](https://github.com/kumu314/deid-publish-kit) |
+
+四个项目出自同一支个人编码 Agent 舰队：运行时的闸、离线的回归、Agent 随身携带的纪律、出门前的脱敏关。
 
 ## 开发与项目状态
 

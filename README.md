@@ -59,6 +59,8 @@ Use [`jsonRecordsMatch`](docs/verification.md#match-records-to-a-known-source) t
 
 **Best fit:** parallel coding-agent workflows with outputs you can inspect, such as generated reports, manifests, and other deliverables with clear acceptance criteria. For subjective work, use a human review mode. ProofDeck runs alongside your CI; it does not replace your test suite or your review of risky changes.
 
+**Ceremony scales with blast radius.** Low-risk tasks dispatch without ceremony; high-impact work waits for explicit human sign-off. Risk tiers live in the gate config, not in anyone's memory.
+
 ## Connect an agent
 
 Start with [one verified task](docs/first-task.md). That walkthrough creates a real card, points it at a local brief, configures a CLI, and shows where to read the result. The orchestrator needs its dependencies and an authenticated agent CLI; unlike the demo, the agent may use its model provider's network.
@@ -69,6 +71,10 @@ Start with [one verified task](docs/first-task.md). That walkthrough creates a r
 | Task books, dispatch metadata, or missing-book troubleshooting | [Task book format](docs/task-book.md) |
 | Scheduler, local SQLite board, MCP, or adapter architecture | [Architecture](docs/architecture.md) |
 | A reference deployment or an independent capability benchmark | [Example fleet](examples/fleet/) · [Agent-Evals](https://github.com/kumu314/Agent-Evals) |
+| Discipline skills for the agents themselves | [Fleet-Discipline](https://github.com/kumu314/Fleet-Discipline) |
+| Publishing gate for real incident prose | [deid-publish-kit](https://github.com/kumu314/deid-publish-kit) |
+
+These four projects come from one personal coding-agent fleet: runtime gates, offline regression evidence, the skills agents carry, and a redaction gate at the exit.
 
 ## Development and status
 
