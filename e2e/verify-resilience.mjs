@@ -138,7 +138,12 @@ const mkCtx = (overrides = {}) => ({
   await sleep(300);
   setState(frozen.pid);
   const now = Date.now();
-  const ctxC = mkCtx({ ctx: {} });
+  // G3b/G3c 测的是台账上限（cooldown / manual），不是命令行正身确认——后者已由 G2b
+  // 用真实 getProcessInfo 覆盖。此前这两条依赖 Windows CIM/WMI 全量并发下也能稳定返回：
+  // 并发时 WMI 冷查询超时 → commandLine=null → confirmed=null → refused-unconfirmed/
+  // abstain，断言永远走不到台账分支（单跑 3/3 绿、全量 15/16 的根因）。按 G1c 的既定
+  // 隔离模式 stub 掉确认原语，让每条断言只测自己的关注点。
+  const ctxC = mkCtx({ ctx: { confirmDaemon: async () => true } });
   writeFileSync(strikeFile, JSON.stringify({ key: frozen.pid, count: 1, lastAt: now, lastKillAt: now - 60000, kills: [] }));
   const rc = await runGuardCheck(ctxC);
   ok("G3b kill cooldown active", rc.action === "cooldown", JSON.stringify(rc));
