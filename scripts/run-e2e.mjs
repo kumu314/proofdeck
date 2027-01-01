@@ -14,6 +14,10 @@ const tests = readdirSync(join(root, "e2e"))
   .filter((f) => f.includes(pattern));
 
 console.log(`proofdeck e2e — ${tests.length} suites, backend=${process.env.OCTOBOARD_BACKEND || "native(node:sqlite)"}, node=${process.version}, platform=${process.platform}`);
+if (!tests.length) {
+  console.error(`No verification suites matched ${JSON.stringify(pattern)}; nothing was tested.`);
+  process.exit(2);
+}
 let green = 0;
 const red = [];
 for (const t of tests) {
