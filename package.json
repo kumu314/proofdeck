@@ -12,7 +12,7 @@
     "proofdeck": "bin/proofdeck.js"
   },
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=22.13.0"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

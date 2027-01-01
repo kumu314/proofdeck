@@ -28,7 +28,7 @@ function usage() {
   say(`ProofDeck — verification-first task board & orchestrator for coding-agent fleets
 
 Usage:
-  proofdeck init [dir]             Scaffold a project dir (default: current)
+  proofdeck init [dir] [--force]   Scaffold a project dir (default: current)
   proofdeck daemon                 Run the daemon for the current project dir
   proofdeck status                 Show board head / task / verify counts
   proofdeck demo                   Try the V1 gate with a local sample
@@ -48,7 +48,12 @@ function findFreePort(start = 8790, tries = 20) {
 }
 
 function cmdInit(args) {
-  const dir = resolve(args[0] ?? ".");
+  const paths = args.filter((arg) => arg !== "--force");
+  if (paths.length > 1 || paths.some((arg) => arg.startsWith("-"))) {
+    warn("Usage: proofdeck init [dir] [--force]");
+    return 1;
+  }
+  const dir = resolve(paths[0] ?? ".");
   const cfgPath = join(dir, "daemon.config.json");
   if (existsSync(cfgPath) && !args.includes("--force")) {
     warn(`${cfgPath} already exists — refusing to overwrite (pass --force to replace)`);
